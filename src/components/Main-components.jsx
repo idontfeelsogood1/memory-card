@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { shuffle, getCardsOnMount, onGameEnd } from "./Helper"
+import imageUrl from "../assets/Insider-loading.gif"
 
 export function Counter({ score, highScore, setHighScore }) {
     if (score > highScore) {
@@ -22,14 +23,14 @@ export function Deck({ score, setScore }) {
     // runs upon mount
     useEffect(() => {
         getCardsOnMount(setCards)
-        return (
-            <LoadingLogo/>
-        )
     }, [])
+    if (cards.length === 0) {
+        return <LoadingLogo/>
+    }
 
     // on game end
     if (gameEnd) {
-        onGameEnd(setCards, cards, setGameEnd)
+        onGameEnd(setCards, cards, setGameEnd, setClickedCardsCode)
         return (
             <LoadingLogo/>
         )
@@ -38,7 +39,7 @@ export function Deck({ score, setScore }) {
     return (
         <>
             {cards.map((card) => {
-                return <Card img={card.img}
+                return <Card img={card.image}
                              code={card.code}
                              clickedCardsCode={clickedCardsCode}
                              setClickedCardsCode={setClickedCardsCode}
@@ -76,7 +77,7 @@ function Card({ img, code, clickedCardsCode, setClickedCardsCode, score, setScor
 function LoadingLogo() {
     return (
         <div className="loading-logo">
-            <img src="https://tenor.com/bGbK0.gif" alt="loading" />
+            <img src={imageUrl} alt="loading" />
         </div>
     )
 }
