@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react"
+import { shuffle, getCardsOnMount, shuffleCardsOnGameEnd } from "./Helper"
+
 export function Counter({ score, highScore, setHighScore }) {
     if (score > highScore) {
         setHighScore(score)
@@ -15,8 +18,22 @@ export function Deck({ score, highScore, setScore, setHighScore }) {
     let [cards, setCards] = useState([])
     let [clickedCardsCode, setClickedCardsCode] = useState([]) 
     let [gameEnd, setGameEnd] = useState(false)
-    // TODOS:
 
+    // runs upon mount
+    useEffect(() => {
+        getCardsOnMount(setCards)
+        return (
+            <LoadingLogo/>
+        )
+    }, [])
+
+    // on game end
+    if (gameEnd) {
+        shuffleCardsOnGameEnd(setCards, cards)
+        return (
+            <LoadingLogo/>
+        )
+    }
 
     return (
         <>
@@ -27,14 +44,16 @@ export function Deck({ score, highScore, setScore, setHighScore }) {
                               setClickedCardsCode={setClickedCardsCode},
                               score={score},
                               setScore={setScore},
-                              setGameEnd={setGameEnd} })
+                              setGameEnd={setGameEnd},
+                              cards={cards},
+                              setCards={setCards} })
             })}
         </>
     )
 
 }
 
-function Card({ img, code, clickedCardsCode, setClickedCardsCode, score, setScore, setGameEnd }) {
+function Card({ img, code, clickedCardsCode, setClickedCardsCode, score, setScore, setGameEnd, cards, setCards }) {
     function handleClick() {
         if (clickedCardsCode.includes(code)) {
             setScore(0)
@@ -42,6 +61,8 @@ function Card({ img, code, clickedCardsCode, setClickedCardsCode, score, setScor
         } else {
             setScore(score + 1)
             setClickedCardsCode([...clickedCardsCode, code])
+            shuffle(cards)
+            setCards([...cards])
         }
     }
 
@@ -59,3 +80,4 @@ function LoadingLogo() {
         </div>
     )
 }
+
