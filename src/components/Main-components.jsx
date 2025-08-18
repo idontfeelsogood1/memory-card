@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { shuffle, getCardsOnMount, shuffleCardsOnGameEnd } from "./Helper"
+import { shuffle, getCardsOnMount, onGameEnd } from "./Helper"
 
 export function Counter({ score, highScore, setHighScore }) {
     if (score > highScore) {
@@ -14,7 +14,7 @@ export function Counter({ score, highScore, setHighScore }) {
     )
 }
 
-export function Deck({ score, highScore, setScore, setHighScore }) {
+export function Deck({ score, setScore }) {
     let [cards, setCards] = useState([])
     let [clickedCardsCode, setClickedCardsCode] = useState([]) 
     let [gameEnd, setGameEnd] = useState(false)
@@ -29,7 +29,7 @@ export function Deck({ score, highScore, setScore, setHighScore }) {
 
     // on game end
     if (gameEnd) {
-        shuffleCardsOnGameEnd(setCards, cards)
+        onGameEnd(setCards, cards, setGameEnd)
         return (
             <LoadingLogo/>
         )
@@ -38,15 +38,15 @@ export function Deck({ score, highScore, setScore, setHighScore }) {
     return (
         <>
             {cards.map((card) => {
-                return Card({ img={card.img},
-                              code={card.code},
-                              clickedCardsCode={clickedCardsCode},
-                              setClickedCardsCode={setClickedCardsCode},
-                              score={score},
-                              setScore={setScore},
-                              setGameEnd={setGameEnd},
-                              cards={cards},
-                              setCards={setCards} })
+                return <Card img={card.img}
+                             code={card.code}
+                             clickedCardsCode={clickedCardsCode}
+                             setClickedCardsCode={setClickedCardsCode}
+                             score={score}
+                             setScore={setScore}
+                             setGameEnd={setGameEnd}
+                             cards={cards}
+                             setCards={setCards} />
             })}
         </>
     )

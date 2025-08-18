@@ -24,9 +24,10 @@ export async function getCardsOnMount(setCards) {
   setCards([...object2.cards]);
 }
 
-export async function shuffleCardsOnGameEnd(setCards, cards) {
+export async function onGameEnd(setCards, cards, setGameEnd) {
     shuffle(cards)
     setTimeout(() => {
         setCards([...cards])
+        setGameEnd(false)
     }, 3000)
 }
