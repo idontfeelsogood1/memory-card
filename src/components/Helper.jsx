@@ -18,7 +18,7 @@ export async function getCardsOnMount(setCards) {
   const response1 = await fetch('https://deckofcardsapi.com/api/deck/new/shuffle/?deck_count=1');
   const object1 = await response1.json();
 
-  const response2 = await fetch(`https://deckofcardsapi.com/api/deck/${object1.deck_id}/draw/?count=10`);
+  const response2 = await fetch(`https://deckofcardsapi.com/api/deck/${object1.deck_id}/draw/?count=52`);
   const object2 = await response2.json();
 
   setCards([...object2.cards]);

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
 import { shuffle, getCardsOnMount, onGameEnd } from "./Helper"
-import imageUrl from "../assets/Insider-loading.gif"
 
 export function Counter({ score, highScore, setHighScore }) {
     if (score > highScore) {
@@ -36,9 +35,11 @@ export function Deck({ score, setScore }) {
         )
     }
 
+    // limit available cards to 10
+    let randomCards = cards.slice(0, 10)
     return (
         <>
-            {cards.map((card) => {
+            {randomCards.map((card) => {
                 return <Card img={card.image}
                              code={card.code}
                              clickedCardsCode={clickedCardsCode}
@@ -77,7 +78,7 @@ function Card({ img, code, clickedCardsCode, setClickedCardsCode, score, setScor
 function LoadingLogo() {
     return (
         <div className="loading-logo">
-            <img src={imageUrl} alt="loading" />
+            <h1>Loading Cards...</h1>
         </div>
     )
 }
