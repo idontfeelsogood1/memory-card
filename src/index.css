@@ -1,68 +1,153 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+/* 2. Remove default margin */
+* {
+  margin: 0;
+  color: white;
+  font-family: sans-serif;
 }
-a:hover {
-  color: #535bf2;
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+html {
+  width: 100vw;
+  height: 100vh;
 }
 
 body {
-  margin: 0;
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
+}
+
+/* PROJECT */
+body {
+  width: 100%;
+  height: 100%;
   display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f5132, #198754);
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+#root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+/* HEADER */
+header {
+  text-align: center;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+header > h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 3px 3px 6px #000000b3;
+}
+
+/* SCORE */
+section {
+  display: flex;
+  gap: 50px;
+}
+
+section > p {
+  backdrop-filter: blur(10px);
+  background: #ffffff26;
+  border: 2px solid #ffffff4d;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 15px 25px;
+  text-shadow: 1px 1px 2px #0000004d;
+}
+
+/* DECK */
+main {
+  max-width: 863px;
+  min-height: 463px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+  background: #0000001a;
+  border: 2px solid #fff3;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+/* CARDS */
+.card {
+  width: 133px;
+  height: 193px;
+  backdrop-filter: blur(5px);
+  background: #0000001a;
+  transition: all 0.3s ease;
+}
+
+.card > img {
+  width: 100%;
+  height: 100%;
+}
+
+.card:hover {
+  box-shadow: 0 15px 30px #0006;
+  transform: translateY(-8px) scale(1.07);
+}
+
+/* LOADING LOGO */
+.loading-logo {
+  width: 863px;
+  height: 463px;
+  max-width: 863px;
+  min-height: 463px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
